@@ -387,6 +387,7 @@
       line-height: 1.2;
       letter-spacing: -0.02em;
       color: var(--white);
+      scroll-margin-top: calc(var(--header-h) + 18px);
     }
 
     /* Article Body */
@@ -419,8 +420,10 @@
       }
     }
 
+    .article-header h1.toc-flash,
     .article-body h3.toc-flash,
-    .article-footer.toc-flash .footer-pill {
+    .article-footer.toc-flash .footer-pill,
+    .article-footer.toc-flash .pill-title {
       animation: tocFlashLine 2.5s ease-out;
     }
 
@@ -562,6 +565,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      scroll-margin-top: calc(var(--header-h) + 18px);
     }
 
     .cta-label {
@@ -794,7 +798,8 @@
     <div class="toc-clip">
       <div class="toc-inner">
         <div class="toc-heading">Содержание</div>
-        <a class="toc-link toc-main" href="#sec-1">❓ Кому и зачем это нужно</a>
+        <a class="toc-link toc-main" href="#article-title">📈 RELITE YouTube Strategy</a>
+      <a class="toc-link toc-main" href="#sec-1">❓ Кому и зачем это нужно</a>
       <a class="toc-link toc-main" href="#sec-2">🏷️ Стоимость консультации</a>
       <a class="toc-link toc-main" href="#sec-3">⚙️ Как проходит консультация</a>
       </div>
@@ -833,13 +838,13 @@
     </figure>
 
     <header class="article-header">
-      <h1>RELITE YouTube Strategy</h1>
+      <h1 id="article-title">RELITE YouTube Strategy</h1>
     </header>
 
     <article class="article-body">
       <p>📈 <strong>RELITE YouTube Strategy (RYS)</strong> – это персональная разовая консультация по YouTube, в рамках которой мы разбираем все ваши вопросы и проблемы на текущий момент.</p><p>💡 По сути, это комплексная помощь с вашим текущим вопросом на YouTube – от запуска первого канала и выбора ниши до решения более продвинутых и серьёзных задач, помогаем с решением абсолютно всех ваших проблем.</p><h3 id="sec-1">❓ Кому и зачем это нужно</h3><ul><li>Вы зашли в тупик и не можете понять что делать, в какую сторону сейчас двигаться.</li><li>Возникла какая-либо проблема касательно YouTube, которую вы не можете решить.</li><li>Просто нужен совет или взгляд со стороны от опытного человека.</li><li>Вы только начинаете свой путь на YouTube и нужен первоначальный толчок/направление.</li><li>Хотите сэкономить время с решением определённой проблемы или задачи.</li><li>Любые операционные вопросы касательно масштабирования, делегирования или автоматизации.</li></ul><h3 id="sec-2">🏷️ Стоимость консультации</h3><p>🔢 Стоимость консультации рассчитывается исходя из объема ваших вопросов и вашей задачи – от быстрого решения до полноценного разбора всей ситуации и составления плана.</p><h3 id="sec-3">⚙️ Как проходит консультация </h3><p>💬 Вы связываетесь с нами и сразу же после оплаты мы начинаем работу – отвечаем на ваши вопросы, подстраиваемся под вашу ситуацию, помогаем с решением ваших проблем и если это необходимо, то составляем план дальнейших ваших действий исходя из диалога и полученной информации.</p><p>🤝 Консультация проходит в формате общения в личном чате – это позволяет чётко и более структурно подать информацию и грамотно ответить на все вопросы. Также диалог вместе со всей информацией удобно сохраняется в чате и к нему можно будет вернуться через время, чтобы уточнить какие-либо возникшие нюансы.</p>
     </article>
-    <footer class="article-footer">
+    <footer class="article-footer" id="footer-links">
       <div class="footer-row-2">
   <a class="footer-pill" href="https://t.me/m/NYhpMxXeMDdi" target="_blank" rel="noopener"><span class="pill-text"><span class="pill-title"><span class="pill-emoji">📈</span><span>Записаться на консультацию</span></span><span class="pill-sub">По консультации и всем вопросам • @wrilee</span></span></a>
   <a class="footer-pill" href="https://t.me/reliteyt_review" target="_blank" rel="noopener"><span class="pill-text"><span class="pill-title"><span class="pill-emoji">⭐</span><span>Наши отзывы</span></span><span class="pill-sub">Канал с отзывами в Telegram</span></span></a>
