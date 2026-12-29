@@ -423,6 +423,21 @@
       border-top: 0;
     }
 
+    @keyframes tocFlashLine {
+      0%, 45% {
+        color: var(--accent);
+        text-shadow: 0 0 14px rgba(95, 203, 115, 0.5);
+      }
+      100% {
+        color: var(--white);
+        text-shadow: none;
+      }
+    }
+
+    .article-body h3.toc-flash {
+      animation: tocFlashLine 1.8s ease-out;
+    }
+
     .article-body h4 {
       font-family: 'Montserrat', sans-serif;
       font-size: clamp(17.5px, 2.5vw, 19.5px);
@@ -430,8 +445,6 @@
       line-height: 1.38;
       color: var(--white);
       margin: 34px 0 14px;
-      padding: 6px 0 6px 14px;
-      border-left: 3.5px solid var(--accent);
       scroll-margin-top: calc(var(--header-h) + 18px);
     }
 
@@ -2007,7 +2020,17 @@
       });
 
       tocDrawer.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', closeToc);
+        link.addEventListener('click', () => {
+          closeToc();
+          const href = link.getAttribute('href');
+          if (!href || !href.startsWith('#')) return;
+          const target = document.querySelector(href);
+          if (!target) return;
+          target.classList.remove('toc-flash');
+          void target.offsetWidth;
+          target.classList.add('toc-flash');
+          setTimeout(() => target.classList.remove('toc-flash'), 1900);
+        });
       });
 
       document.addEventListener('keydown', (e) => {
