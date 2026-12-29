@@ -411,11 +411,31 @@
       }
     }
 
+    @keyframes tocFlashText {
+      0%, 50% {
+        color: var(--accent);
+        text-shadow: 0 0 14px rgba(95, 203, 115, 0.5);
+      }
+      100% {
+        color: var(--text);
+        text-shadow: none;
+      }
+    }
+
     .article-header h1.toc-flash,
     .article-body h3.toc-flash,
+    .article-body p.toc-flash strong,
     .article-footer.toc-flash .footer-pill,
     .article-footer.toc-flash .pill-title {
       animation: tocFlashLine 2.5s ease-out;
+    }
+
+    .article-body p.toc-flash {
+      animation: tocFlashText 2.5s ease-out;
+    }
+
+    .article-body p[id] {
+      scroll-margin-top: calc(var(--header-h) + 18px);
     }
 
     .article-body h4 {
@@ -836,6 +856,7 @@
     <footer class="article-footer" id="footer-links">
       <div class="footer-row-1">
   <a class="footer-pill" href="https://t.me/m/Ad550nj9MTRi" target="_blank" rel="noopener"><span class="pill-text"><span class="pill-title"><span class="pill-emoji">💸</span><span>Подключиться к AdSense</span></span><span class="pill-sub">Написать @wrilee в Telegram</span></span></a>
+  <a class="footer-pill" href="https://t.me/reliteyt_review" target="_blank" rel="noopener"><span class="pill-text"><span class="pill-title"><span class="pill-emoji">⭐</span><span>Наши отзывы</span></span><span class="pill-sub">Канал с отзывами в Telegram</span></span></a>
 </div>
     </footer>
   </main>
