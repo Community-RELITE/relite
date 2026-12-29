@@ -1619,8 +1619,7 @@
         gsap.set('.hud-dot', { transformOrigin: '50% 50%', scale: 1, opacity: 1 });
         gsap.set('.hud-pip', { transformOrigin: '50% 50%', scale: 1, opacity: 1, fill: hudDot });
         gsap.set('.hud-bar', { transformOrigin: '0% 50%', scaleX: 1, opacity: 1 });
-        gsap.set('.hud-cross', { scale: 1, opacity: 1 });
-        gsap.set('.hud-spin', { rotation: 0, transformOrigin: '0px 0px' });
+        gsap.set('.hud-spin', { svgOrigin: '0 0', scale: 1, rotation: 0, opacity: 1 });
 
         gsap.set('#outer-brackets', { svgOrigin: '1440 528', scale: 1 });
         gsap.set('#inner-frame', { svgOrigin: '1439 528', scale: 1 });
@@ -1663,8 +1662,7 @@
         // Crosshair & HUD full collapse
         tl.to('.cross-dash-h', { scaleX: 0, opacity: 0, duration: 0.28, ease: 'power2.in' }, 0.08);
         tl.to('.cross-dash-v', { scaleY: 0, opacity: 0, duration: 0.28, ease: 'power2.in' }, 0.08);
-        tl.to('.hud-cross', { scale: 0, opacity: 0, duration: 0.32, ease: 'power2.in' }, 0.12);
-        tl.to('.hud-spin', { rotation: -90, duration: 0.32, ease: 'power2.in' }, 0.12);
+        tl.to('.hud-spin', { scale: 0, opacity: 0, duration: 0.32, ease: 'power2.in' }, 0.12);
         tl.to('.hud-bar', { scaleX: 0, opacity: 0, duration: 0.28, stagger: 0.04, ease: 'power2.in' }, 0.08);
         tl.to('.hud-pip', { scale: 0, opacity: 0, duration: 0.24, stagger: 0.03, ease: 'power2.in' }, 0.08);
         tl.to('.hud-dot', { scale: 0, opacity: 0, duration: 0.24, stagger: { amount: 0.14, from: 'end' }, ease: 'power2.in' }, 0.06);
@@ -1687,7 +1685,7 @@
         tl.set(subChars, { y: 78, opacity: 0 }, 0.62);
         tl.set(tagChars, { y: 42, opacity: 0 }, 0.62);
 
-        tl.set('.hud-spin', { rotation: -90 }, 0.62);
+        tl.set('.hud-spin', { scale: 0, rotation: 0, opacity: 0 }, 0.62);
         tl.set('#chart-curve-lead', { drawSVG: '0% 0%', opacity: 1 }, 0.62);
         tl.set('.vf-dash-box', { scale: 0.72, opacity: 0, strokeDashoffset: 0 }, 0.62);
         tl.set('.hud-dash', { strokeDashoffset: 0 }, 0.62);
@@ -1705,9 +1703,8 @@
         tl.to('.hud-pip', { scale: 1, opacity: 1, duration: 0.28, stagger: 0.04, ease: 'back.out(2)' }, 0.96);
         tl.to('.hud-bar', { scaleX: 1, opacity: 1, duration: 0.38, stagger: 0.06, ease: 'power3.out' }, 0.90);
 
-        // Crosshair (+) pop & 90deg spin to 0
-        tl.to('.hud-cross', { scale: 1, opacity: 1, duration: 0.42, ease: 'back.out(1.8)' }, 0.86);
-        tl.to('.hud-spin', { rotation: 0, duration: 0.50, ease: 'power3.out' }, 0.86);
+        // Crosshair (+) clean center pop
+        tl.to('.hud-spin', { scale: 1, opacity: 1, duration: 0.42, ease: 'back.out(1.8)' }, 0.86);
         tl.to('.cross-dash-h', { scaleX: 1, opacity: 0.85, duration: 0.40, ease: 'power2.out' }, 1.02);
         tl.to('.cross-dash-v', { scaleY: 1, opacity: 0.85, duration: 0.40, ease: 'power2.out' }, 1.08);
 
@@ -1805,8 +1802,9 @@
         });
 
         // 3.5 ALL HUD micro-details alive in Phase 3 (settle <= 2.85s)
-        // Crosshair (+) clean 90deg symmetry rotation
-        tl.to('.hud-spin', { rotation: 90, duration: 0.58, ease: 'power2.inOut' }, 2.18);
+        // Crosshair (+) target-lock center pulse & 45deg return (seamless 0deg at loop seam)
+        tl.to('.hud-spin', { scale: 1.18, rotation: 45, duration: 0.26, ease: 'sine.out' }, 2.18);
+        tl.to('.hud-spin', { scale: 1.00, rotation: 0, duration: 0.30, ease: 'sine.inOut' }, 2.44);
 
         // Seamless dash travel (exact multiples of dasharray periods)
         tl.to('.vf-dash-box', { strokeDashoffset: -48, duration: 1.18, ease: 'none' }, 1.64);
