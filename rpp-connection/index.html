@@ -409,7 +409,7 @@
     }
 
     @keyframes tocFlashLine {
-      0%, 45% {
+      0%, 50% {
         color: var(--accent);
         text-shadow: 0 0 14px rgba(95, 203, 115, 0.5);
       }
@@ -419,8 +419,9 @@
       }
     }
 
-    .article-body h3.toc-flash {
-      animation: tocFlashLine 1.8s ease-out;
+    .article-body h3.toc-flash,
+    .article-footer.toc-flash .footer-pill {
+      animation: tocFlashLine 2.5s ease-out;
     }
 
     .article-body h4 {
@@ -1927,17 +1928,43 @@
         tocToggle.setAttribute('aria-expanded', String(open));
       });
 
+      function smoothScrollTo(targetY, durationMs) {
+        const startY = window.scrollY;
+        const diff = targetY - startY;
+        const htmlEl = document.documentElement;
+        const prevBehavior = htmlEl.style.scrollBehavior;
+        htmlEl.style.scrollBehavior = 'auto';
+        const startTime = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - startTime) / durationMs);
+          const eased = 1 - Math.pow(1 - t, 3);
+          window.scrollTo(0, startY + diff * eased);
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            htmlEl.style.scrollBehavior = prevBehavior;
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
       tocDrawer.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          closeToc();
+        link.addEventListener('click', (e) => {
           const href = link.getAttribute('href');
           if (!href || !href.startsWith('#')) return;
           const target = document.querySelector(href);
           if (!target) return;
+          e.preventDefault();
+          closeToc();
+          const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 62;
+          const maxScroll = Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+          const targetY = Math.min(maxScroll, Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerH - 18));
+          smoothScrollTo(targetY, 200);
           target.classList.remove('toc-flash');
           void target.offsetWidth;
           target.classList.add('toc-flash');
-          setTimeout(() => target.classList.remove('toc-flash'), 1900);
+          clearTimeout(target._tocFlashTimer);
+          target._tocFlashTimer = setTimeout(() => target.classList.remove('toc-flash'), 2600);
         });
       });
 
