@@ -402,6 +402,7 @@
       line-height: 1.2;
       letter-spacing: -0.02em;
       color: var(--white);
+      scroll-margin-top: calc(var(--header-h) + 18px);
     }
 
     /* Article Body */
@@ -434,6 +435,7 @@
       }
     }
 
+    .article-header h1.toc-flash,
     .article-body h3.toc-flash,
     .article-footer.toc-flash .footer-pill {
       animation: tocFlashLine 2.5s ease-out;
@@ -809,7 +811,8 @@
     <div class="toc-clip">
       <div class="toc-inner">
         <div class="toc-heading">Содержание</div>
-        <a class="toc-link toc-main" href="#sec-1">💼 Наши услуги</a>
+        <a class="toc-link toc-main" href="#article-title">📊 Что такое RELITE</a>
+      <a class="toc-link toc-main" href="#sec-1">💼 Наши услуги</a>
       <a class="toc-link toc-main" href="#sec-2">👥 О команде</a>
       </div>
     </div>
@@ -850,7 +853,7 @@
     </figure>
 
     <header class="article-header">
-      <h1>Что такое RELITE и кто мы такие</h1>
+      <h1 id="article-title">Что такое RELITE и кто мы такие</h1>
     </header>
 
     <article class="article-body">
