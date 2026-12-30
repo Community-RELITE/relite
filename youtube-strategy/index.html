@@ -817,6 +817,62 @@
         height: 40px;
       }
     }
+      /* RELITE_VIEWS_STYLE_START */
+    .relite-views {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 12px;
+      background: var(--surface);
+      border: 1px solid rgba(95, 203, 115, 0.35);
+      border-radius: 9px;
+      color: var(--accent);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+      user-select: none;
+      opacity: 0;
+      transition: opacity 0.22s ease, border-color 0.22s ease;
+    }
+    .relite-views.is-ready {
+      opacity: 1;
+    }
+    .relite-views svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    .relite-views-count {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .relite-views-label {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    @media (max-width: 600px) {
+      .relite-views {
+        height: 38px;
+        padding: 0 9px;
+        gap: 5px;
+        font-size: 11.5px;
+      }
+      .relite-views svg {
+        width: 14px;
+        height: 14px;
+      }
+      .relite-views-label {
+        display: none;
+      }
+    }
+    /* RELITE_VIEWS_STYLE_END */
   </style>
 </head>
 <body>
@@ -834,6 +890,17 @@
       <a class="brand-slot" href="https://t.me/reliteyt" target="_blank" rel="noopener" aria-label="RELITE Telegram">
         <svg id="hdr-logo-svg" viewBox="140 315 1620 455" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"></svg>
       </a>
+    
+      <!-- RELITE_VIEWS_START -->
+      <div class="relite-views" id="relite-views" aria-label="Просмотры страницы" title="Уникальные просмотры">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <span class="relite-views-count" id="relite-views-count"></span>
+        <span class="relite-views-label">просм.</span>
+      </div>
+      <!-- RELITE_VIEWS_END -->
     </div>
   </header>
 
@@ -2011,5 +2078,23 @@
       });
     })();
   </script>
+  <!-- RELITE_VIEWS_SCRIPT_START -->
+  <script>
+    (function () {
+      var box = document.getElementById('relite-views');
+      var num = document.getElementById('relite-views-count');
+      if (!box || !num) return;
+      var endpoint = "https://relite-view-counter.communityrelite.workers.dev" + '/api/view?slug=' + encodeURIComponent("youtube-strategy");
+      fetch(endpoint, { method: 'GET', credentials: 'omit' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || typeof data.views !== 'number') return;
+          num.textContent = data.views.toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
+          box.classList.add('is-ready');
+        })
+        .catch(function () {});
+    })();
+  </script>
+  <!-- RELITE_VIEWS_SCRIPT_END -->
 </body>
 </html>
