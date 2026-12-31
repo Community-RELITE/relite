@@ -879,8 +879,12 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--accent);
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border-soft);
+    }
+    .stats-divider {
+      height: 1px;
+      background: var(--accent);
+      margin: 4px 0 2px;
+      border: none;
     }
     .stats-row {
       display: flex;
@@ -991,6 +995,7 @@
       </a>
     
     
+    
       <!-- RELITE_VIEWS_START -->
       <button class="stats-btn" id="stats-toggle" type="button" aria-label="Статистика" title="Статистика" aria-expanded="false" aria-controls="stats-drawer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1008,10 +1013,14 @@
     <div class="stats-inner">
       <div class="stats-heading">СТАТИСТИКА</div>
       <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>Просмотров: <span class="stats-value" id="relite-views-count">...</span></span></div>
-      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>Подключено каналов сейчас: <span class="stats-value" id="relite-channels-count">36</span></span></div>
+      <div class="stats-divider" aria-hidden="true"></div>
+      <div class="stats-heading">RPP В ЦИФРАХ</div>
+      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>Общие AdSense: <span class="stats-value" id="relite-channels-general">36</span></span></div>
+      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>Личные AdSense: <span class="stats-value" id="relite-channels-personal">11</span></span></div>
     </div>
   </aside>
   <!-- RELITE_STATS_DRAWER_END -->
+
 
   <!-- Dropdown Table of Contents -->
   <nav class="toc-drawer" id="toc-drawer" aria-label="Оглавление статьи">
@@ -2261,7 +2270,8 @@
       var tocBtn = document.getElementById('toc-toggle');
       var tocDrawer = document.getElementById('toc-drawer');
       var viewsEl = document.getElementById('relite-views-count');
-      var channelsEl = document.getElementById('relite-channels-count');
+      var generalEl = document.getElementById('relite-channels-general');
+      var personalEl = document.getElementById('relite-channels-personal');
       function closeStats() {
         if (!statsDrawer || !statsBtn) return;
         statsDrawer.classList.remove('open');
@@ -2300,8 +2310,11 @@
           if (viewsEl && typeof data.views === 'number') {
             viewsEl.textContent = data.views.toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
           }
-          if (channelsEl && typeof data.channels === 'number') {
-            channelsEl.textContent = data.channels.toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
+          if (generalEl && typeof data.channels_general === 'number') {
+            generalEl.textContent = data.channels_general.toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
+          }
+          if (personalEl && typeof data.channels_personal === 'number') {
+            personalEl.textContent = data.channels_personal.toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
           }
         })
         .catch(function () {});
