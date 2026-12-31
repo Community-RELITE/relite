@@ -867,30 +867,25 @@
       pointer-events: auto;
     }
     .stats-inner {
-      padding: 16px 18px 18px;
+      padding: 14px 16px 15px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .stats-heading {
       font-family: 'Montserrat', sans-serif;
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
-    }
-    .stats-divider {
-      height: 1px;
-      background: var(--accent);
-      margin: 4px 0 2px;
-      border: none;
+      margin-bottom: 1px;
     }
     .stats-row {
       display: flex;
       align-items: center;
       gap: 11px;
-      padding: 10px 12px;
+      padding: 8px 11px;
       background: rgba(28, 30, 33, 0.65);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -970,9 +965,13 @@
         right: 14px;
         width: min(360px, calc(100vw - 28px));
       }
+      .stats-heading {
+        font-size: 11px;
+        letter-spacing: 0.06em;
+      }
       .stats-row {
         font-size: 13px;
-        padding: 9px 11px;
+        padding: 7px 10px;
       }
     }
     /* RELITE_VIEWS_STYLE_END */
@@ -996,6 +995,7 @@
     
     
     
+    
       <!-- RELITE_VIEWS_START -->
       <button class="stats-btn" id="stats-toggle" type="button" aria-label="Статистика" title="Статистика" aria-expanded="false" aria-controls="stats-drawer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1011,15 +1011,14 @@
   <!-- RELITE_STATS_DRAWER_START -->
   <aside class="stats-drawer" id="stats-drawer" aria-label="Статистика страницы">
     <div class="stats-inner">
-      <div class="stats-heading">СТАТИСТИКА</div>
+      <div class="stats-heading">СТАТИСТИКА · RPP В ЦИФРАХ</div>
       <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>Просмотров: <span class="stats-value" id="relite-views-count">...</span></span></div>
-      <div class="stats-divider" aria-hidden="true"></div>
-      <div class="stats-heading">RPP В ЦИФРАХ</div>
       <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>Общие AdSense: <span class="stats-value" id="relite-channels-general">36</span></span></div>
       <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>Личные AdSense: <span class="stats-value" id="relite-channels-personal">11</span></span></div>
     </div>
   </aside>
   <!-- RELITE_STATS_DRAWER_END -->
+
 
 
   <!-- Dropdown Table of Contents -->
