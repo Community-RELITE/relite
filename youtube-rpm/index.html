@@ -799,162 +799,51 @@
       }
     }
       /* RELITE_VIEWS_STYLE_START */
-    .stats-btn {
+    .relite-views {
       margin-left: auto;
-      appearance: none;
-      width: 40px;
-      height: 40px;
-      padding: 0;
-      background: var(--surface);
-      color: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
-    }
-    .stats-btn:hover,
-    .stats-btn[aria-expanded="true"] {
-      border-color: var(--accent);
-      background: rgba(95, 203, 115, 0.10);
-      color: var(--accent);
-    }
-    .stats-btn svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-    .stats-drawer {
-      position: fixed;
-      top: calc(var(--header-h) + 8px);
-      right: 24px;
-      width: min(390px, calc(100vw - 48px));
-      z-index: 45;
-      background: rgba(35, 38, 42, 0.98);
-      border: 1px solid var(--border);
-      border-top: 2px solid var(--accent);
-      border-radius: 14px;
-      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.62);
-      overflow: hidden;
-      opacity: 0;
-      transform: translateY(-6px);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    .stats-drawer.open {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-    .stats-inner {
-      padding: 14px 16px 15px;
-      display: flex;
-      flex-direction: column;
       gap: 8px;
-    }
-    .stats-heading {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      height: 40px;
+      padding: 0 12px;
+      background: var(--surface);
+      border: 1px solid rgba(95, 203, 115, 0.35);
+      border-radius: 9px;
       color: var(--accent);
-      margin-bottom: 1px;
-    }
-    .stats-row {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 8px 11px;
-      background: rgba(28, 30, 33, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 10px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--white);
-      line-height: 1.3;
-    }
-    .stats-value {
-      color: var(--accent);
-      font-weight: 800;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       font-variant-numeric: tabular-nums;
-    }
-    /* Exact 1-to-1 CSS port of Пиликающая точка.tgs (3.0s, 4 beats @ 0.75s, #5FCB73) */
-    .relite-dot {
-      position: relative;
-      width: 22px;
-      height: 22px;
+      white-space: nowrap;
       flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .relite-dot-wave {
-      position: absolute;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #5FCB73;
+      user-select: none;
       opacity: 0;
-      pointer-events: none;
-      animation: reliteDotWave 3s linear infinite;
+      transition: opacity 0.22s ease, border-color 0.22s ease;
     }
-    .relite-dot-wave.w1 { animation-delay: -0.75s; }
-    .relite-dot-wave.w2 { animation-delay: -1.5s; }
-    .relite-dot-wave.w3 { animation-delay: -2.25s; }
-    .relite-dot-core {
-      position: relative;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #5FCB73;
-      overflow: hidden;
-      animation: reliteDotCore 0.75s ease-in-out infinite;
+    .relite-views.is-ready {
+      opacity: 1;
     }
-    .relite-dot-core::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 32%, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.32) 48%, rgba(255,255,255,0) 75%);
-      opacity: 0;
-      animation: reliteDotSheen 3s ease-in-out infinite;
+    .relite-views .relite-eye-svg {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+      display: block;
     }
-    @keyframes reliteDotCore {
-      0%, 40%, 100% { transform: scale(1); }
-      11% { transform: scale(1.04); }
-    }
-    @keyframes reliteDotWave {
-      0% { transform: scale(1); opacity: 0; }
-      2.2% { transform: scale(1.13); opacity: 0.73; }
-      15% { transform: scale(1.85); opacity: 0.30; }
-      31% { transform: scale(2.34); opacity: 0; }
-      100% { transform: scale(1); opacity: 0; }
-    }
-    @keyframes reliteDotSheen {
-      0%, 40%, 57.8%, 100% { opacity: 0; }
-      48.9% { opacity: 1; }
+    .relite-views-count {
+      color: var(--accent);
+      font-weight: 700;
     }
     @media (max-width: 600px) {
-      .stats-btn {
-        width: 38px;
+      .relite-views {
         height: 38px;
+        padding: 0 10px;
+        gap: 6px;
+        font-size: 12px;
       }
-      .stats-drawer {
-        right: 14px;
-        width: min(390px, calc(100vw - 28px));
-      }
-      .stats-heading {
-        font-size: 11px;
-        letter-spacing: 0.06em;
-      }
-      .stats-row {
-        font-size: 12.5px;
-        padding: 7px 10px;
+      .relite-views .relite-eye-svg {
+        width: 19px;
+        height: 19px;
       }
     }
     /* RELITE_VIEWS_STYLE_END */
@@ -980,29 +869,47 @@
     
     
     
+    
       <!-- RELITE_VIEWS_START -->
-      <button class="stats-btn" id="stats-toggle" type="button" aria-label="Статистика" title="Статистика" aria-expanded="false" aria-controls="stats-drawer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="6" y1="19" x2="6" y2="12" />
-          <line x1="12" y1="19" x2="12" y2="6" />
-          <line x1="18" y1="19" x2="18" y2="10" />
+      <div class="relite-views" id="relite-views" aria-label="Количество просмотров">
+        <svg class="relite-eye-svg" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="relite-eye-sheen" gradientUnits="userSpaceOnUse" x1="206.0" y1="285.4" x2="306.0" y2="226.6" gradientTransform="translate(-310.2 182.7)">
+              <stop offset="0%" stop-color="#5FCB73" />
+              <stop offset="18%" stop-color="#6DD080" />
+              <stop offset="34%" stop-color="#A2E1AE" />
+              <stop offset="50%" stop-color="#F8FDF9" />
+              <stop offset="66%" stop-color="#A2E1AE" />
+              <stop offset="82%" stop-color="#6DD080" />
+              <stop offset="100%" stop-color="#5FCB73" />
+              <animateTransform attributeName="gradientTransform" type="translate" dur="3s" repeatCount="indefinite" keyTimes="0;0.2444;0.8000;1" values="-310.2 182.7;-310.2 182.7;310.2 -182.7;310.2 -182.7" />
+            </linearGradient>
+            <clipPath id="relite-eye-clip">
+              <path d="M 32.7 256 C 131.0 95.5, 381.0 95.5, 479.3 256 C 381.0 416.5, 131.0 416.5, 32.7 256 Z">
+                <animate attributeName="d" dur="3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.2167;0.2667;0.3222;0.6667;0.7167;0.7722;1" keySplines="0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1" values="M 32.7 256 C 131.0 95.5, 381.0 95.5, 479.3 256 C 381.0 416.5, 131.0 416.5, 32.7 256 Z;M 32.7 256 C 131.0 95.5, 381.0 95.5, 479.3 256 C 381.0 416.5, 131.0 416.5, 32.7 256 Z;M 32.7 256 C 131.0 356.7, 381.0 356.7, 479.3 256 C 381.0 356.7, 131.0 356.7, 32.7 256 Z;M 32.7 256 C 131.0 95.5, 381.0 95.5, 479.3 256 C 381.0 416.5, 131.0 416.5, 32.7 256 Z;M 32.7 256 C 131.0 95.5, 381.0 95.5, 479.3 256 C 381.0 416.5, 131.0 416.5, 32.7 256 Z;M 32.7 256 C 131.0 356.7, 381.0 356.7, 479.3 256 C 381.0 356.7, 131.0 356.7, 32.7 256 Z;M 32.7 256 C 131.0 95.5, 381.0 95.5, 479.3 256 C 381.0 416.5, 131.0 416.5, 32.7 256 Z;M 32.7 256 C 131.0 95.5, 381.0 95.5, 479.3 256 C 381.0 416.5, 131.0 416.5, 32.7 256 Z" />
+              </path>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#relite-eye-clip)">
+            <g>
+              <animateTransform attributeName="transform" type="translate" dur="3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.0167;0.1722;0.3667;0.5667;0.6444;0.8778;1" keySplines="0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1;0 0 1 1" values="0 0;0 0;-35.4 0;-35.4 0;40.1 0;40.1 0;0 0;0 0" />
+              <circle cx="256" cy="256" r="122" stroke="url(#relite-eye-sheen)" stroke-width="30" />
+            </g>
+            <g>
+              <animateTransform attributeName="transform" type="translate" dur="3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.0167;0.1722;0.3667;0.5667;0.6444;0.8778;1" keySplines="0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1;0 0 1 1" values="0 0;0 0;-59.0 21.2;-59.0 21.2;73.2 -26.0;73.2 -26.0;0 0;0 0" />
+              <circle cx="256" cy="256" r="41.5" stroke="url(#relite-eye-sheen)" stroke-width="28" />
+            </g>
+          </g>
+          <path d="M 32.7 256 C 131.0 95.5, 381.0 95.5, 479.3 256 C 381.0 416.5, 131.0 416.5, 32.7 256 Z" stroke="url(#relite-eye-sheen)" stroke-width="32" stroke-linejoin="round">
+            <animate attributeName="d" dur="3s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.2167;0.2667;0.3222;0.6667;0.7167;0.7722;1" keySplines="0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1;0 0 1 1" values="M 32.7 256 C 131.0 95.5, 381.0 95.5, 479.3 256 C 381.0 416.5, 131.0 416.5, 32.7 256 Z;M 32.7 256 C 131.0 95.5, 381.0 95.5, 479.3 256 C 381.0 416.5, 131.0 416.5, 32.7 256 Z;M 32.7 256 C 131.0 356.7, 381.0 356.7, 479.3 256 C 381.0 356.7, 131.0 356.7, 32.7 256 Z;M 32.7 256 C 131.0 95.5, 381.0 95.5, 479.3 256 C 381.0 416.5, 131.0 416.5, 32.7 256 Z;M 32.7 256 C 131.0 95.5, 381.0 95.5, 479.3 256 C 381.0 416.5, 131.0 416.5, 32.7 256 Z;M 32.7 256 C 131.0 356.7, 381.0 356.7, 479.3 256 C 381.0 356.7, 131.0 356.7, 32.7 256 Z;M 32.7 256 C 131.0 95.5, 381.0 95.5, 479.3 256 C 381.0 416.5, 131.0 416.5, 32.7 256 Z;M 32.7 256 C 131.0 95.5, 381.0 95.5, 479.3 256 C 381.0 416.5, 131.0 416.5, 32.7 256 Z" />
+          </path>
         </svg>
-      </button>
+        <span class="relite-views-count" id="relite-views-count"></span>
+      </div>
       <!-- RELITE_VIEWS_END -->
     </div>
   </header>
 
-  <!-- RELITE_STATS_DRAWER_START -->
-  <aside class="stats-drawer" id="stats-drawer" aria-label="Статистика страницы">
-    <div class="stats-inner">
-      <div class="stats-heading">RPP В ЦИФРАХ</div>
-      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>Просмотров: <span class="stats-value" id="relite-views-count">...</span></span></div>
-      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>На общем AdSense: <span class="stats-value" id="relite-channels-general">36</span> <span id="relite-channels-general-unit">каналов</span></span></div>
-      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>На личном AdSense: <span class="stats-value" id="relite-channels-personal">11</span> <span id="relite-channels-personal-unit">каналов</span></span></div>
-      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>Нашими партнёрами стало: <span class="stats-value" id="relite-partners-count">28</span> <span id="relite-partners-unit">человек</span></span></div>
-    </div>
-  </aside>
-  <!-- RELITE_STATS_DRAWER_END -->
 
 
 
@@ -2136,73 +2043,16 @@
   <!-- RELITE_VIEWS_SCRIPT_START -->
   <script>
     (function () {
-      var statsBtn = document.getElementById('stats-toggle');
-      var statsDrawer = document.getElementById('stats-drawer');
-      var tocBtn = document.getElementById('toc-toggle');
-      var tocDrawer = document.getElementById('toc-drawer');
-      var viewsEl = document.getElementById('relite-views-count');
-      var generalEl = document.getElementById('relite-channels-general');
-      var generalUnitEl = document.getElementById('relite-channels-general-unit');
-      var personalEl = document.getElementById('relite-channels-personal');
-      var personalUnitEl = document.getElementById('relite-channels-personal-unit');
-      var partnersEl = document.getElementById('relite-partners-count');
-      var partnersUnitEl = document.getElementById('relite-partners-unit');
-      function ruPlural(n, one, few, many) {
-        var m10 = Math.abs(n) % 10, m100 = Math.abs(n) % 100;
-        if (m10 === 1 && m100 !== 11) return one;
-        if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return few;
-        return many;
-      }
-      function closeStats() {
-        if (!statsDrawer || !statsBtn) return;
-        statsDrawer.classList.remove('open');
-        statsBtn.setAttribute('aria-expanded', 'false');
-      }
-      function closeToc() {
-        if (!tocDrawer || !tocBtn) return;
-        tocDrawer.classList.remove('open');
-        tocBtn.setAttribute('aria-expanded', 'false');
-      }
-      if (statsBtn && statsDrawer) {
-        statsBtn.addEventListener('click', function () {
-          var open = statsDrawer.classList.toggle('open');
-          statsBtn.setAttribute('aria-expanded', String(open));
-          if (open) closeToc();
-        });
-      }
-      if (tocBtn) {
-        tocBtn.addEventListener('click', function () {
-          if (tocDrawer && tocDrawer.classList.contains('open')) closeStats();
-        });
-      }
-      document.addEventListener('click', function (e) {
-        if (statsDrawer && statsDrawer.classList.contains('open')) {
-          if (!statsDrawer.contains(e.target) && (!statsBtn || !statsBtn.contains(e.target))) closeStats();
-        }
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeStats();
-      });
+      var box = document.getElementById('relite-views');
+      var num = document.getElementById('relite-views-count');
+      if (!box || !num) return;
       var endpoint = "https://relite-view-counter.communityrelite.workers.dev" + '/api/view?slug=' + encodeURIComponent("youtube-rpm");
       fetch(endpoint, { method: 'GET', credentials: 'omit' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
-          if (!data) return;
-          if (viewsEl && typeof data.views === 'number') {
-            viewsEl.textContent = data.views.toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
-          }
-          if (generalEl && typeof data.channels_general === 'number') {
-            generalEl.textContent = data.channels_general.toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
-            if (generalUnitEl) generalUnitEl.textContent = ruPlural(data.channels_general, 'канал', 'канала', 'каналов');
-          }
-          if (personalEl && typeof data.channels_personal === 'number') {
-            personalEl.textContent = data.channels_personal.toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
-            if (personalUnitEl) personalUnitEl.textContent = ruPlural(data.channels_personal, 'канал', 'канала', 'каналов');
-          }
-          if (partnersEl && typeof data.partners_count === 'number') {
-            partnersEl.textContent = data.partners_count.toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
-            if (partnersUnitEl) partnersUnitEl.textContent = ruPlural(data.partners_count, 'человек', 'человека', 'человек');
-          }
+          if (!data || typeof data.views !== 'number') return;
+          num.textContent = data.views.toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
+          box.classList.add('is-ready');
         })
         .catch(function () {});
     })();

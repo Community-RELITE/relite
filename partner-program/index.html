@@ -865,12 +865,21 @@
     }
     .stats-heading {
       font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: 0.03em;
       color: var(--accent);
       margin-bottom: 1px;
+    }
+    .stats-footer {
+      margin-top: 2px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--accent);
+      line-height: 1.35;
+      padding-left: 2px;
     }
     .stats-row {
       display: flex;
@@ -988,6 +997,7 @@
     
     
     
+    
       <!-- RELITE_VIEWS_START -->
       <button class="stats-btn" id="stats-toggle" type="button" aria-label="Статистика" title="Статистика" aria-expanded="false" aria-controls="stats-drawer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1003,14 +1013,15 @@
   <!-- RELITE_STATS_DRAWER_START -->
   <aside class="stats-drawer" id="stats-drawer" aria-label="Статистика страницы">
     <div class="stats-inner">
-      <div class="stats-heading">RPP В ЦИФРАХ</div>
-      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>Просмотров: <span class="stats-value" id="relite-views-count">...</span></span></div>
-      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>На общем AdSense: <span class="stats-value" id="relite-channels-general">36</span> <span id="relite-channels-general-unit">каналов</span></span></div>
-      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>На личном AdSense: <span class="stats-value" id="relite-channels-personal">11</span> <span id="relite-channels-personal-unit">каналов</span></span></div>
-      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>Нашими партнёрами стало: <span class="stats-value" id="relite-partners-count">28</span> <span id="relite-partners-unit">человек</span></span></div>
+      <div class="stats-heading">RPP в цифрах</div>
+      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>На общих AdSense: <span class="stats-value" id="relite-channels-general">36</span> <span id="relite-channels-general-unit">каналов</span></span></div>
+      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>На личных AdSense: <span class="stats-value" id="relite-channels-personal">11</span> <span id="relite-channels-personal-unit">каналов</span></span></div>
+      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>Нам доверяют: <span class="stats-value" id="relite-partners-count">28</span> <span id="relite-partners-unit">человек</span></span></div>
+      <div class="stats-footer">Статистика обновляется в реальном времени</div>
     </div>
   </aside>
   <!-- RELITE_STATS_DRAWER_END -->
+
 
 
 
