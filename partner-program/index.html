@@ -1028,12 +1028,13 @@
   <!-- RELITE_STATS_DRAWER_START -->
   <aside class="stats-drawer" id="stats-drawer" aria-label="Статистика страницы">
     <div class="stats-inner">
-      <div class="stats-heading">RPP в цифрах</div>
+      <div class="stats-heading">RELITE Partner Program в цифрах</div>
       <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>Просмотров: <span class="stats-value" id="relite-views-count">...</span></span></div>
-      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>На общих AdSense: <span class="stats-value" id="relite-channels-general">36</span> <span id="relite-channels-general-unit">каналов</span></span></div>
-      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>На личных AdSense: <span class="stats-value" id="relite-channels-personal">11</span> <span id="relite-channels-personal-unit">каналов</span></span></div>
-      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>Нам доверяют: <span class="stats-value" id="relite-partners-count">28</span> <span id="relite-partners-unit">человек</span></span></div>
-      <div class="stats-footer">Статистика обновляется в реальном времени</div>
+      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>На общих AdSense: <span class="stats-value" id="relite-channels-general">41</span> <span id="relite-channels-general-unit">канал</span></span></div>
+      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>На личных AdSense: <span class="stats-value" id="relite-channels-personal">17</span> <span id="relite-channels-personal-unit">каналов</span></span></div>
+      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>На спец. тарифе: <span class="stats-value" id="relite-special-tariff">1</span> <span id="relite-special-tariff-unit">человек</span></span></div>
+      <div class="stats-row"><span class="relite-dot" aria-hidden="true"><span class="relite-dot-wave"></span><span class="relite-dot-wave w1"></span><span class="relite-dot-wave w2"></span><span class="relite-dot-wave w3"></span><span class="relite-dot-core"></span></span><span>Нам доверяют: <span class="stats-value" id="relite-partners-count">33</span> <span id="relite-partners-unit">человека</span></span></div>
+      <div class="stats-footer">Данные обновляются в реальном времени...</div>
     </div>
   </aside>
   <!-- RELITE_STATS_DRAWER_END -->
@@ -2437,6 +2438,8 @@
       var generalUnitEl = document.getElementById('relite-channels-general-unit');
       var personalEl = document.getElementById('relite-channels-personal');
       var personalUnitEl = document.getElementById('relite-channels-personal-unit');
+      var specialEl = document.getElementById('relite-special-tariff');
+      var specialUnitEl = document.getElementById('relite-special-tariff-unit');
       var partnersEl = document.getElementById('relite-partners-count');
       var partnersUnitEl = document.getElementById('relite-partners-unit');
       function ruPlural(n, one, few, many) {
@@ -2490,6 +2493,10 @@
           if (personalEl && typeof data.channels_personal === 'number') {
             personalEl.textContent = data.channels_personal.toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
             if (personalUnitEl) personalUnitEl.textContent = ruPlural(data.channels_personal, 'канал', 'канала', 'каналов');
+          }
+          if (specialEl && typeof data.special_tariff_count === 'number') {
+            specialEl.textContent = data.special_tariff_count.toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
+            if (specialUnitEl) specialUnitEl.textContent = ruPlural(data.special_tariff_count, 'человек', 'человека', 'человек');
           }
           if (partnersEl && typeof data.partners_count === 'number') {
             partnersEl.textContent = data.partners_count.toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
